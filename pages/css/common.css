@@ -99,6 +99,9 @@ a:hover {
 }
 
 .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
     padding: 6px 12px;
     border-radius: 8px;
     font-size: 0.94rem;
@@ -129,8 +132,10 @@ a:hover {
 .lang-btn {
     border: none;
     background: transparent;
-    padding: 5px 10px;
-    font-size: 0.8rem;
+    min-width: 40px;
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
     font-weight: 600;
     color: var(--text-muted);
     cursor: pointer;
@@ -333,6 +338,7 @@ a:hover {
     font-size: 1.1rem;
 }
 
+.card h2,
 .card h3 {
     margin: 0 0 8px;
     font-size: 1.1rem;
