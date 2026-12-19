@@ -1,0 +1,132 @@
+<section class="page-header">
+    <div class="container">
+        <h1>ドキュメント</h1>
+        <p>Lunanthus のディレクトリ構成やルーティング設定、SPA・PWA の使い方を解説します。</p>
+    </div>
+</section>
+
+<div class="container docs-layout">
+    <aside class="docs-toc" aria-label="目次">
+        <p class="docs-toc-title">目次</p>
+        <ul>
+            <li><button type="button" class="toc-link" data-target="structure">ディレクトリ構成</button></li>
+            <li><button type="button" class="toc-link" data-target="routes">ルーティング定義</button></li>
+            <li><button type="button" class="toc-link" data-target="navigate">プログラムからの遷移</button></li>
+            <li><button type="button" class="toc-link" data-target="pwa">PWA 設定</button></li>
+            <li><button type="button" class="toc-link" data-target="server">サーバー設定 (.htaccess)</button></li>
+        </ul>
+    </aside>
+
+    <div class="docs-content">
+        <section id="structure" class="doc-section">
+            <h2>ディレクトリ構成</h2>
+            <p>Lunanthus はコア機能（<code class="inline-code">lunanthus/</code>）とページコンテンツ（<code class="inline-code">pages/</code>）を明確に分離した構成になっています。</p>
+            <div class="code-wrapper">
+                <button type="button" class="copy-btn">コピー</button>
+                <pre><code>.
+├── index.html
+├── .htaccess
+├── lunanthus/
+│   ├── router.js
+│   ├── routes.js
+│   ├── spa/spa.js
+│   ├── pwa/
+│   │   ├── manifest.json
+│   │   ├── sw.js
+│   │   └── icon.png
+│   └── about/
+│       └── lunanthus_about.json
+└── pages/
+    ├── css/
+    ├── html/
+    └── js/</code></pre>
+            </div>
+        </section>
+
+        <section id="routes" class="doc-section">
+            <h2>ルーティング定義（routes.js）</h2>
+            <p><code class="inline-code">lunanthus/routes.js</code> にルートオブジェクトの配列を定義します。内部リンク（同一オリジンの <code class="inline-code">&lt;a&gt;</code> タグ）は自動的に SPA 遷移として処理されます。</p>
+            <div class="code-wrapper">
+                <button type="button" class="copy-btn">コピー</button>
+                <pre><code>export default [
+  {
+    title: null,
+    path: "/",
+    file: "/pages/html/home/home.html",
+    script: "/pages/js/home/index.js",
+    style: null
+  },
+  {
+    title: "About",
+    path: "/about",
+    file: "/pages/html/about/about.html",
+    script: "/pages/js/about/index.js",
+    style: null
+  }
+];</code></pre>
+            </div>
+
+            <div class="table-wrap">
+                <table class="doc-table">
+                    <thead>
+                        <tr>
+                            <th>プロパティ</th>
+                            <th>説明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code class="inline-code">title</code></td>
+                            <td>ページタイトル（<code class="inline-code">null</code> の場合はアプリ名のみ表示）</td>
+                        </tr>
+                        <tr>
+                            <td><code class="inline-code">path</code></td>
+                            <td>一致させる URL パス（例: <code class="inline-code">/about</code>）</td>
+                        </tr>
+                        <tr>
+                            <td><code class="inline-code">file</code></td>
+                            <td><code class="inline-code">#app</code> に挿入する HTML ファイルのパス</td>
+                        </tr>
+                        <tr>
+                            <td><code class="inline-code">script</code></td>
+                            <td>任意。<code class="inline-code">type="module"</code> として動的に読み込む JS ファイル</td>
+                        </tr>
+                        <tr>
+                            <td><code class="inline-code">style</code></td>
+                            <td>ページ固有 CSS のパス。<code class="inline-code">null</code> 指定時は既存の共通スタイルを保持します</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="navigate" class="doc-section">
+            <h2>プログラムからの画面遷移</h2>
+            <p>JavaScript から任意のタイミングでページ遷移したい場合は、<code class="inline-code">lunanthus/spa/spa.js</code> の <code class="inline-code">navigateTo()</code> をインポートして呼び出します。</p>
+            <div class="code-wrapper">
+                <button type="button" class="copy-btn">コピー</button>
+                <pre><code>import { navigateTo } from "/lunanthus/spa/spa.js";
+
+navigateTo("/about");</code></pre>
+            </div>
+        </section>
+
+        <section id="pwa" class="doc-section">
+            <h2>PWA 設定</h2>
+            <p>アプリ名やテーマカラー、アイコンは <code class="inline-code">lunanthus/pwa/manifest.json</code> で管理します。<code class="inline-code">router.js</code> はこのマニフェストから <code class="inline-code">name</code> を取得し、ページタイトルの組み立てにも使用します。</p>
+        </section>
+
+        <section id="server" class="doc-section">
+            <h2>サーバー設定（.htaccess）</h2>
+            <p>SPA のサブページ（例: <code class="inline-code">/docs</code> や <code class="inline-code">/about</code>）へ直接アクセスやリロードが行われた際も <code class="inline-code">/index.html</code> を返すよう、Apache 環境向けに <code class="inline-code">.htaccess</code> を同梱しています。</p>
+            <div class="code-wrapper">
+                <button type="button" class="copy-btn">コピー</button>
+                <pre><code>RewriteEngine On
+RewriteBase /
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]</code></pre>
+            </div>
+        </section>
+    </div>
+</div>
