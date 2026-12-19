@@ -23,9 +23,10 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Generate sitemap and prerender HTML
+      - name: Generate sitemap, llms.txt and prerender HTML
         run: |
           node lunanthus/spa/generate-sitemap.mjs https://lunanthus.blossomsarchive.com
+          node lunanthus/spa/generate-llms.mjs https://lunanthus.blossomsarchive.com
           node lunanthus/spa/prerender.mjs https://lunanthus.blossomsarchive.com dist
 
       - name: Sync files via FTP

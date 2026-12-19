@@ -10,8 +10,9 @@
   "scripts": {
     "type-check": "tsc --noEmit",
     "generate:sitemap": "node lunanthus/spa/generate-sitemap.mjs https://lunanthus.blossomsarchive.com",
+    "generate:llms": "node lunanthus/spa/generate-llms.mjs https://lunanthus.blossomsarchive.com",
     "prerender": "node lunanthus/spa/prerender.mjs https://lunanthus.blossomsarchive.com dist",
-    "build": "npm run generate:sitemap && npm run prerender",
+    "build": "npm run generate:sitemap && npm run generate:llms && npm run prerender",
     "dev": "vite"
   }
 }
