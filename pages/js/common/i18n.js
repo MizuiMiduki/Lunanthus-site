@@ -2,7 +2,7 @@ import { getLocale, registerMessages, setFallbackLocale, setLocale } from "/luna
 
 setFallbackLocale("ja");
 
-registerMessages({
+const MESSAGES = {
     ja: {
         nav: {
             home: "Home",
@@ -127,7 +127,17 @@ registerMessages({
             backHome: "Back to Home"
         }
     }
-});
+};
+
+let messagesRegistered = false;
+
+const ensureMessagesRegistered = () => {
+    if (messagesRegistered) {
+        return;
+    }
+    messagesRegistered = true;
+    registerMessages(MESSAGES);
+};
 
 const updateLangButtons = () => {
     const active = getLocale();
@@ -141,6 +151,7 @@ document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
         const lang = btn.getAttribute("data-lang");
         if (lang) {
+            ensureMessagesRegistered();
             setLocale(lang);
             updateLangButtons();
         }
@@ -149,5 +160,15 @@ document.querySelectorAll(".lang-btn").forEach((btn) => {
 
 window.addEventListener("lunanthus:locale-changed", updateLangButtons);
 updateLangButtons();
+
+// 初期表示がすでに日本語で描画されている場合はアイドル時まで辞書適用を遅延し、LCP への影響をなくす
+const initialLocale = getLocale();
+if (initialLocale !== "ja" && !initialLocale.startsWith("ja-")) {
+    ensureMessagesRegistered();
+} else if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(() => ensureMessagesRegistered());
+} else {
+    setTimeout(ensureMessagesRegistered, 200);
+}
 
 export {};
