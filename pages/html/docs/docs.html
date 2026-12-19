@@ -1,35 +1,43 @@
 <section class="page-header">
     <div class="container">
-        <h1>ドキュメント</h1>
-        <p>Lunanthus のディレクトリ構成やルーティング設定、SPA・PWA の使い方を解説します。</p>
+        <h1 data-i18n="docs.title">ドキュメント</h1>
+        <p data-i18n="docs.subtitle">Lunanthus 1.6.0 のディレクトリ構成やルーティング、i18n・SEO・プリレンダリングの使い方を解説します。</p>
     </div>
 </section>
 
 <div class="container docs-layout">
     <aside class="docs-toc" aria-label="目次">
-        <p class="docs-toc-title">目次</p>
+        <p class="docs-toc-title" data-i18n="docs.tocTitle">目次</p>
         <ul>
-            <li><button type="button" class="toc-link" data-target="structure">ディレクトリ構成</button></li>
-            <li><button type="button" class="toc-link" data-target="routes">ルーティング定義</button></li>
-            <li><button type="button" class="toc-link" data-target="navigate">プログラムからの遷移</button></li>
-            <li><button type="button" class="toc-link" data-target="pwa">PWA 設定</button></li>
-            <li><button type="button" class="toc-link" data-target="server">サーバー設定 (.htaccess)</button></li>
+            <li><button type="button" class="toc-link" data-target="structure" data-i18n="docs.tocStructure">ディレクトリ構成</button></li>
+            <li><button type="button" class="toc-link" data-target="routes" data-i18n="docs.tocRoutes">ルーティング定義</button></li>
+            <li><button type="button" class="toc-link" data-target="navigate" data-i18n="docs.tocNavigate">プログラムからの遷移</button></li>
+            <li><button type="button" class="toc-link" data-target="i18n" data-i18n="docs.tocI18n">多言語対応 (i18n)</button></li>
+            <li><button type="button" class="toc-link" data-target="seo" data-i18n="docs.tocSeo">SEO・プリレンダリング・サイトマップ</button></li>
+            <li><button type="button" class="toc-link" data-target="pwa" data-i18n="docs.tocPwa">PWA 設定</button></li>
+            <li><button type="button" class="toc-link" data-target="server" data-i18n="docs.tocServer">サーバー設定 (.htaccess)</button></li>
         </ul>
     </aside>
 
     <div class="docs-content">
         <section id="structure" class="doc-section">
-            <h2>ディレクトリ構成</h2>
+            <h2 data-i18n="docs.tocStructure">ディレクトリ構成</h2>
             <p>Lunanthus はコア機能（<code class="inline-code">lunanthus/</code>）とページコンテンツ（<code class="inline-code">pages/</code>）を明確に分離した構成になっています。</p>
             <div class="code-wrapper">
-                <button type="button" class="copy-btn">コピー</button>
+                <button type="button" class="copy-btn" data-i18n="docs.copy">コピー</button>
                 <pre><code>.
 ├── index.html
 ├── .htaccess
+├── robots.txt
+├── sitemap.xml
 ├── lunanthus/
 │   ├── router.js
 │   ├── routes.js
-│   ├── spa/spa.js
+│   ├── spa/
+│   │   ├── spa.js
+│   │   ├── i18n.js
+│   │   ├── prerender.mjs
+│   │   └── generate-sitemap.mjs
 │   ├── pwa/
 │   │   ├── manifest.json
 │   │   ├── sw.js
@@ -44,23 +52,21 @@
         </section>
 
         <section id="routes" class="doc-section">
-            <h2>ルーティング定義（routes.js）</h2>
-            <p><code class="inline-code">lunanthus/routes.js</code> にルートオブジェクトの配列を定義します。内部リンク（同一オリジンの <code class="inline-code">&lt;a&gt;</code> タグ）は自動的に SPA 遷移として処理されます。</p>
+            <h2 data-i18n="docs.tocRoutes">ルーティング定義（routes.js）</h2>
+            <p><code class="inline-code">lunanthus/routes.js</code> にルートオブジェクトの配列を定義します。1.6.0 からは多言語タイトル・説明・OGP・JSON-LD・カスタム 404（<code class="inline-code">path: "*"</code>）にも対応しています。</p>
             <div class="code-wrapper">
-                <button type="button" class="copy-btn">コピー</button>
+                <button type="button" class="copy-btn" data-i18n="docs.copy">コピー</button>
                 <pre><code>export default [
   {
-    title: null,
-    path: "/",
-    file: "/pages/html/home/home.html",
-    script: "/pages/js/home/index.js",
-    style: null
-  },
-  {
-    title: "About",
-    path: "/about",
-    file: "/pages/html/about/about.html",
-    script: "/pages/js/about/index.js",
+    title: { ja: "Docs", en: "Docs" },
+    description: { ja: "ドキュメント", en: "Documentation" },
+    ogImage: "/lunanthus/pwa/lunanthus_install_wide.png",
+    canonical: "/docs",
+    changefreq: "weekly",
+    priority: 0.9,
+    path: "/docs",
+    file: "/pages/html/docs/docs.html",
+    script: "/pages/js/docs/index.js",
     style: null
   }
 ];</code></pre>
@@ -76,24 +82,24 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><code class="inline-code">title</code></td>
-                            <td>ページタイトル（<code class="inline-code">null</code> の場合はアプリ名のみ表示）</td>
+                            <td><code class="inline-code">title</code> / <code class="inline-code">description</code></td>
+                            <td>文字列またはロケール別オブジェクト（<code class="inline-code">{ ja, en }</code>）</td>
                         </tr>
                         <tr>
-                            <td><code class="inline-code">path</code></td>
-                            <td>一致させる URL パス（例: <code class="inline-code">/about</code>）</td>
+                            <td><code class="inline-code">ogImage</code> / <code class="inline-code">canonical</code></td>
+                            <td>OGP 画像パスおよび正規 URL パス</td>
                         </tr>
                         <tr>
-                            <td><code class="inline-code">file</code></td>
-                            <td><code class="inline-code">#app</code> に挿入する HTML ファイルのパス</td>
+                            <td><code class="inline-code">jsonLd</code></td>
+                            <td>構造化データ（Schema.org JSON-LD）オブジェクト</td>
                         </tr>
                         <tr>
-                            <td><code class="inline-code">script</code></td>
-                            <td>任意。<code class="inline-code">type="module"</code> として動的に読み込む JS ファイル</td>
+                            <td><code class="inline-code">noindex</code> / <code class="inline-code">sitemap</code></td>
+                            <td><code class="inline-code">noindex: true</code> や <code class="inline-code">sitemap: false</code> で検索エンジン除外</td>
                         </tr>
                         <tr>
-                            <td><code class="inline-code">style</code></td>
-                            <td>ページ固有 CSS のパス。<code class="inline-code">null</code> 指定時は既存の共通スタイルを保持します</td>
+                            <td><code class="inline-code">path</code> / <code class="inline-code">file</code> / <code class="inline-code">script</code> / <code class="inline-code">style</code></td>
+                            <td>URL パス（<code class="inline-code">*</code> で 404）、HTML、ES Module、CSS（<code class="inline-code">null</code> で共通CSS維持）</td>
                         </tr>
                     </tbody>
                 </table>
@@ -101,26 +107,52 @@
         </section>
 
         <section id="navigate" class="doc-section">
-            <h2>プログラムからの画面遷移</h2>
+            <h2 data-i18n="docs.tocNavigate">プログラムからの画面遷移</h2>
             <p>JavaScript から任意のタイミングでページ遷移したい場合は、<code class="inline-code">lunanthus/spa/spa.js</code> の <code class="inline-code">navigateTo()</code> をインポートして呼び出します。</p>
             <div class="code-wrapper">
-                <button type="button" class="copy-btn">コピー</button>
+                <button type="button" class="copy-btn" data-i18n="docs.copy">コピー</button>
                 <pre><code>import { navigateTo } from "/lunanthus/spa/spa.js";
 
 navigateTo("/about");</code></pre>
             </div>
         </section>
 
+        <section id="i18n" class="doc-section">
+            <h2 data-i18n="docs.tocI18n">多言語対応 (i18n)</h2>
+            <p><code class="inline-code">lunanthus/spa/i18n.js</code> から <code class="inline-code">registerMessages</code> と <code class="inline-code">setLocale</code> を読み込み、要素に <code class="inline-code">data-i18n</code> 属性を指定すると画面遷移時にも自動翻訳されます。</p>
+            <div class="code-wrapper">
+                <button type="button" class="copy-btn" data-i18n="docs.copy">コピー</button>
+                <pre><code>import { registerMessages, setLocale } from "/lunanthus/spa/i18n.js";
+
+registerMessages({
+  ja: { hero: { title: "こんにちは" } },
+  en: { hero: { title: "Hello" } }
+});
+
+setLocale("en");</code></pre>
+            </div>
+        </section>
+
+        <section id="seo" class="doc-section">
+            <h2 data-i18n="docs.tocSeo">SEO・プリレンダリング・サイトマップ</h2>
+            <p>Node.js を使って静的 HTML の事前生成（プリレンダリング）と <code class="inline-code">sitemap.xml</code> の自動生成を行えます。</p>
+            <div class="code-wrapper">
+                <button type="button" class="copy-btn" data-i18n="docs.copy">コピー</button>
+                <pre><code>node lunanthus/spa/generate-sitemap.mjs https://lunanthus.blossomsarchive.com
+node lunanthus/spa/prerender.mjs https://lunanthus.blossomsarchive.com dist</code></pre>
+            </div>
+        </section>
+
         <section id="pwa" class="doc-section">
-            <h2>PWA 設定</h2>
-            <p>アプリ名やテーマカラー、アイコンは <code class="inline-code">lunanthus/pwa/manifest.json</code> で管理します。<code class="inline-code">router.js</code> はこのマニフェストから <code class="inline-code">name</code> を取得し、ページタイトルの組み立てにも使用します。</p>
+            <h2 data-i18n="docs.tocPwa">PWA 設定</h2>
+            <p>アプリ名やテーマカラー、アイコンは <code class="inline-code">lunanthus/pwa/manifest.json</code> で管理します。<code class="inline-code">sw.js</code> は <code class="inline-code">manifest.json</code> のバージョン変更を検知して古いキャッシュを自動クリーンアップします。</p>
         </section>
 
         <section id="server" class="doc-section">
-            <h2>サーバー設定（.htaccess）</h2>
-            <p>SPA のサブページ（例: <code class="inline-code">/docs</code> や <code class="inline-code">/about</code>）へ直接アクセスやリロードが行われた際も <code class="inline-code">/index.html</code> を返すよう、Apache 環境向けに <code class="inline-code">.htaccess</code> を同梱しています。</p>
+            <h2 data-i18n="docs.tocServer">サーバー設定（.htaccess）</h2>
+            <p>SPA のサブページへ直接アクセスやリロードが行われた際も <code class="inline-code">/index.html</code> を返すよう、Apache 環境向けに <code class="inline-code">.htaccess</code> を同梱しています。</p>
             <div class="code-wrapper">
-                <button type="button" class="copy-btn">コピー</button>
+                <button type="button" class="copy-btn" data-i18n="docs.copy">コピー</button>
                 <pre><code>RewriteEngine On
 RewriteBase /
 RewriteCond %{REQUEST_FILENAME} !-f

@@ -8,7 +8,9 @@
   },
   "scripts": {
     "type-check": "tsc --noEmit",
-    "dev": "vite",
-    "build": "vite build"
+    "generate:sitemap": "node lunanthus/spa/generate-sitemap.mjs https://lunanthus.blossomsarchive.com",
+    "prerender": "node lunanthus/spa/prerender.mjs https://lunanthus.blossomsarchive.com dist",
+    "build": "npm run generate:sitemap && npm run prerender",
+    "dev": "vite"
   }
 }

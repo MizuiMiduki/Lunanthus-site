@@ -2,17 +2,17 @@
     <div class="container hero-grid">
         <div>
             <div class="badge">
-                <span id="home-version">v1.2.3</span>
+                <span id="home-version">v1.6.0</span>
                 <span>&bull;</span>
                 <span>MIT License</span>
             </div>
-            <h1 class="hero-title">Vanilla JS + jQuery でつくる、軽やかな PWA + SPA</h1>
-            <p class="hero-subtitle">
+            <h1 class="hero-title" data-i18n="home.heroTitle">Vanilla JS + jQuery でつくる、軽やかな PWA + SPA</h1>
+            <p class="hero-subtitle" data-i18n="home.heroSubtitle">
                 Lunanthus（ルナンサス）は、複雑なビルド環境なしで PWA と SPA に対応した Web サイトを構築できる軽量フレームワークです。
             </p>
             <div class="hero-actions">
-                <a href="/docs" class="btn btn-primary">ドキュメントを見る</a>
-                <a href="https://github.com/MizuiMiduki/Lunanthus" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub で見る</a>
+                <a href="/docs" class="btn btn-primary" data-i18n="home.ctaDocs">ドキュメントを見る</a>
+                <a href="https://github.com/MizuiMiduki/Lunanthus" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="home.ctaGithub">GitHub で見る</a>
             </div>
         </div>
 
@@ -25,17 +25,11 @@
             </div>
             <pre><code>export default [
   {
-    title: null,
+    title: { ja: null, en: null },
+    description: { ja: "...", en: "..." },
     path: "/",
     file: "/pages/html/home/home.html",
     script: "/pages/js/home/index.js",
-    style: null
-  },
-  {
-    title: "Docs",
-    path: "/docs",
-    file: "/pages/html/docs/docs.html",
-    script: "/pages/js/docs/index.js",
     style: null
   }
 ];</code></pre>
@@ -46,40 +40,40 @@
 <section class="section">
     <div class="container">
         <div class="section-header">
-            <h2 class="section-title">Lunanthus の特徴</h2>
-            <p class="section-desc">HTML・CSS・JavaScript のシンプルな構成のまま、モダンな体験を提供します。</p>
+            <h2 class="section-title" data-i18n="home.featuresTitle">Lunanthus の特徴</h2>
+            <p class="section-desc" data-i18n="home.featuresDesc">HTML・CSS・JavaScript のシンプルな構成のまま、モダンな体験を提供します。</p>
         </div>
 
         <div class="features-grid">
             <article class="card">
                 <div class="feature-icon">01</div>
-                <h3>シンプルな SPA ルーティング</h3>
-                <p>
-                    <code class="inline-code">routes.js</code> にパスとテンプレートを定義するだけ。History API と内部リンクの自動インターセプトにより、リロードなしで画面が切り替わります。
+                <h3 data-i18n="home.f1Title">シンプルな SPA ルーティング</h3>
+                <p data-i18n="home.f1Desc">
+                    routes.js にパスとテンプレートを定義するだけ。History API と並列 fetch により、高速でスムーズに画面が切り替わります。
                 </p>
             </article>
 
             <article class="card">
                 <div class="feature-icon">02</div>
-                <h3>PWA 標準サポート</h3>
-                <p>
-                    <code class="inline-code">manifest.json</code> と Service Worker（<code class="inline-code">sw.js</code>）を標準で組み込み済み。インストール可能な Web アプリをすぐに公開できます。
+                <h3 data-i18n="home.f2Title">PWA 標準サポート</h3>
+                <p data-i18n="home.f2Desc">
+                    manifest.json と Service Worker（sw.js）を標準で組み込み済み。インストール可能な Web アプリをすぐに公開できます。
                 </p>
             </article>
 
             <article class="card">
                 <div class="feature-icon">03</div>
-                <h3>ビルドツール不要</h3>
-                <p>
-                    Vanilla JS と jQuery をベースにしているため、バンドラーの複雑な設定は不要です。静的ファイルをそのままサーバーに配置するだけで動作します。
+                <h3 data-i18n="home.f3Title">多言語対応（i18n）</h3>
+                <p data-i18n="home.f3Desc">
+                    1.6.0 から組み込みの i18n モジュールを搭載。data-i18n 属性と辞書登録だけで日英などの言語切り替えに対応できます。
                 </p>
             </article>
 
             <article class="card">
                 <div class="feature-icon">04</div>
-                <h3>ページ単位の JS / CSS 管理</h3>
-                <p>
-                    ルートごとに ES Module（<code class="inline-code">type="module"</code>）のスクリプトやスタイルシートを動的に読み込み、ページ遷移時に自動で切り替えます。
+                <h3 data-i18n="home.f4Title">SEO・プリレンダリング & サイトマップ</h3>
+                <p data-i18n="home.f4Desc">
+                    OGP・canonical・JSON-LD の動的出力に加え、静的 HTML プリレンダリングと sitemap.xml 自動生成スクリプトを標準搭載。
                 </p>
             </article>
         </div>

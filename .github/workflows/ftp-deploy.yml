@@ -18,12 +18,23 @@ jobs:
       - name: Get latest code
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generate sitemap and prerender HTML
+        run: |
+          node lunanthus/spa/generate-sitemap.mjs https://lunanthus.blossomsarchive.com
+          node lunanthus/spa/prerender.mjs https://lunanthus.blossomsarchive.com dist
+
       - name: Sync files via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
           # protocol: ftps
           # server-dir: ./public_html/
           exclude: |
@@ -32,8 +43,3 @@ jobs:
             **/node_modules/**
             .github/**
             .idea/**
-            package.json
-            package-lock.json
-            tsconfig.json
-            README.md
-            LICENSE

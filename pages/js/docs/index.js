@@ -1,3 +1,5 @@
+import { t } from "/lunanthus/spa/i18n.js";
+
 const tocButtons = document.querySelectorAll('.toc-link');
 
 tocButtons.forEach((button) => {
@@ -25,10 +27,9 @@ copyButtons.forEach((button) => {
 
         try {
             await navigator.clipboard.writeText(text);
-            const original = button.textContent;
-            button.textContent = 'コピーしました';
+            button.textContent = t('docs.copied', 'コピーしました');
             setTimeout(() => {
-                button.textContent = original;
+                button.textContent = t('docs.copy', 'コピー');
             }, 1500);
         } catch (error) {
             console.error('Copy failed:', error);

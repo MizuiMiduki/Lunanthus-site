@@ -117,6 +117,36 @@ a:hover {
     color: var(--text);
 }
 
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-left: 4px;
+}
+
+.lang-btn {
+    border: none;
+    background: transparent;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn:hover {
+    background-color: var(--surface-subtle);
+    color: var(--text);
+}
+
+.lang-btn.is-active {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
 /* Main */
 .site-main {
     flex: 1;
