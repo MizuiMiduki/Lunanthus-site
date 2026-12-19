@@ -25,7 +25,6 @@ export default [
         },
         path: "/",
         file: "/pages/html/home/home.html",
-        script: "/pages/js/home/index.js",
         style: null
     },
     {
