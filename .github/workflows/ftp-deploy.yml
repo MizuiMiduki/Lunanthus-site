@@ -29,6 +29,13 @@ jobs:
           node lunanthus/spa/generate-llms.mjs https://lunanthus.blossomsarchive.com
           node lunanthus/spa/prerender.mjs https://lunanthus.blossomsarchive.com dist
 
+      - name: Minify JS files in dist
+        run: |
+          npm install --no-save esbuild
+          for file in $(find dist/lunanthus dist/pages/js -type f -name '*.js'); do
+            ./node_modules/.bin/esbuild "$file" --minify --allow-overwrite --outfile="$file"
+          done
+
       - name: Sync files via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
