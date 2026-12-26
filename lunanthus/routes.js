@@ -2,8 +2,8 @@ export default [
     {
         title: { ja: null, en: null },
         description: {
-            ja: "Vanilla JS + jQueryの環境でPWA + SPAに対応したWebサイトを作成するための軽量フレームワーク「Lunanthus（ルナンサス）」公式サイト",
-            en: "Lunanthus is a lightweight web framework for building PWA- and SPA-ready websites with Vanilla JS + jQuery."
+            ja: "Vanilla JS + jQueryの環境で静的サイトからヘッドレスCMSのフロントエンドまでPWA + SPAを構築できる軽量フレームワーク「Lunanthus（ルナンサス）」公式サイト",
+            en: "Lunanthus is a lightweight web framework for building PWA- and SPA-ready websites and headless CMS frontends with Vanilla JS + jQuery."
         },
         ogImage: "/lunanthus/pwa/lunanthus_install_wide.png",
         canonical: "/",

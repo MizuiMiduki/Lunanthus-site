@@ -12,6 +12,7 @@
             <li><button type="button" class="toc-link" data-target="structure" data-i18n="docs.tocStructure">ディレクトリ構成</button></li>
             <li><button type="button" class="toc-link" data-target="routes" data-i18n="docs.tocRoutes">ルーティング定義</button></li>
             <li><button type="button" class="toc-link" data-target="navigate" data-i18n="docs.tocNavigate">プログラムからの遷移</button></li>
+            <li><button type="button" class="toc-link" data-target="cms" data-i18n="docs.tocCms">ヘッドレス CMS 連携</button></li>
             <li><button type="button" class="toc-link" data-target="i18n" data-i18n="docs.tocI18n">多言語対応 (i18n)</button></li>
             <li><button type="button" class="toc-link" data-target="seo" data-i18n="docs.tocSeo">SEO・プリレンダリング・サイトマップ</button></li>
             <li><button type="button" class="toc-link" data-target="pwa" data-i18n="docs.tocPwa">PWA 設定</button></li>
@@ -121,6 +122,29 @@
                 <pre><code>import { navigateTo } from "/lunanthus/spa/spa.js";
 
 navigateTo("/about");</code></pre>
+            </div>
+        </section>
+
+        <section id="cms" class="doc-section">
+            <h2 data-i18n="docs.tocCms">ヘッドレス CMS 連携</h2>
+            <p>動的ルート（例: <code class="inline-code">/posts/:slug</code>）と <code class="inline-code">getParams()</code> を組み合わせることで、WordPress REST API・microCMS・Contentful などのヘッドレス CMS のフロントエンドとして動作させることができます。</p>
+            <div class="code-wrapper">
+                <button type="button" class="copy-btn" data-i18n="docs.copy">コピー</button>
+                <pre><code>// lunanthus/routes.js
+{
+  title: "Post",
+  path: "/posts/:slug",
+  file: "/pages/html/posts/detail.html",
+  script: "/pages/js/posts/detail.js",
+  style: null
+}
+
+// pages/js/posts/detail.js
+import { getParams } from "/lunanthus/spa/spa.js";
+
+const { slug } = getParams("/posts/:slug");
+const res = await fetch(`https://cms.example.com/api/posts/${slug}`);
+const post = await res.json();</code></pre>
             </div>
         </section>
 

@@ -14,7 +14,7 @@ const MESSAGES = {
         },
         home: {
             heroTitle: "Vanilla JS + jQuery でつくる、軽やかな PWA + SPA",
-            heroSubtitle: "Lunanthus（ルナンサス）は、複雑なビルド環境なしで PWA と SPA に対応した Web サイトを構築できる軽量フレームワークです。",
+            heroSubtitle: "Lunanthus（ルナンサス）は、静的サイトからヘッドレス CMS のフロントエンドまで、複雑なビルド環境なしで PWA + SPA を構築できる軽量フレームワークです。",
             ctaDocs: "ドキュメントを見る",
             ctaGithub: "GitHub で見る",
             featuresTitle: "Lunanthus の特徴",
@@ -26,7 +26,11 @@ const MESSAGES = {
             f3Title: "多言語対応（i18n）",
             f3Desc: "1.6.0 から組み込みの i18n モジュールを搭載。data-i18n 属性と辞書登録だけで日英などの言語切り替えに対応できます。",
             f4Title: "SEO・プリレンダリング & サイトマップ",
-            f4Desc: "OGP・canonical・JSON-LD の動的出力に加え、静的 HTML プリレンダリングと sitemap.xml 自動生成スクリプトを標準搭載。"
+            f4Desc: "OGP・canonical・JSON-LD の動的出力に加え、静的 HTML プリレンダリングと sitemap.xml 自動生成スクリプトを標準搭載。",
+            cmsBadge: "Headless CMS Ready",
+            cmsTitle: "ヘッドレス CMS のフロントエンドにも最適",
+            cmsDesc: "動的ルート（:slug）と getParams() を使えば、WordPress REST API・microCMS・Contentful などのヘッドレス CMS から取得した記事やページを高速な SPA として配信できます。",
+            cmsCta: "連携方法を見る"
         },
         docs: {
             title: "ドキュメント",
@@ -35,6 +39,7 @@ const MESSAGES = {
             tocStructure: "ディレクトリ構成",
             tocRoutes: "ルーティング定義",
             tocNavigate: "プログラムからの遷移",
+            tocCms: "ヘッドレス CMS 連携",
             tocI18n: "多言語対応 (i18n)",
             tocSeo: "SEO・プリレンダリング・サイトマップ",
             tocPwa: "PWA 設定",
@@ -76,7 +81,7 @@ const MESSAGES = {
         },
         home: {
             heroTitle: "Lightweight PWA + SPA built with Vanilla JS + jQuery",
-            heroSubtitle: "Lunanthus is a lightweight web framework for building PWA- and SPA-ready websites without complex build pipelines.",
+            heroSubtitle: "From static sites to headless CMS frontends, Lunanthus lets you build PWA- and SPA-ready websites without complex build pipelines.",
             ctaDocs: "Read the Docs",
             ctaGithub: "View on GitHub",
             featuresTitle: "Why Lunanthus",
@@ -88,7 +93,11 @@ const MESSAGES = {
             f3Title: "Built-in i18n",
             f3Desc: "Added in 1.6.0: register translation dictionaries and use data-i18n attributes for instant multi-language switching.",
             f4Title: "SEO, Prerendering & Sitemap",
-            f4Desc: "Supports OGP, canonical, and JSON-LD metadata plus static HTML prerendering and automatic sitemap.xml generation."
+            f4Desc: "Supports OGP, canonical, and JSON-LD metadata plus static HTML prerendering and automatic sitemap.xml generation.",
+            cmsBadge: "Headless CMS Ready",
+            cmsTitle: "Great for Headless CMS Frontends",
+            cmsDesc: "Combine dynamic routes (:slug) with getParams() to fetch posts from WordPress REST API, microCMS, or Contentful and render them as a fast SPA.",
+            cmsCta: "See Integration Guide"
         },
         docs: {
             title: "Documentation",
@@ -97,6 +106,7 @@ const MESSAGES = {
             tocStructure: "Directory Structure",
             tocRoutes: "Routing (routes.js)",
             tocNavigate: "Programmatic Navigation",
+            tocCms: "Headless CMS Integration",
             tocI18n: "Internationalization (i18n)",
             tocSeo: "SEO, Prerender & Sitemap",
             tocPwa: "PWA Configuration",
