@@ -23,10 +23,11 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Generate sitemap, llms.txt and prerender HTML
+      - name: Generate sitemap, llms.txt, rss.xml and prerender HTML
         run: |
           node lunanthus/spa/generate-sitemap.mjs https://lunanthus.blossomsarchive.com
           node lunanthus/spa/generate-llms.mjs https://lunanthus.blossomsarchive.com
+          node lunanthus/spa/generate-rss.mjs https://lunanthus.blossomsarchive.com
           node lunanthus/spa/prerender.mjs https://lunanthus.blossomsarchive.com dist
 
       - name: Minify JS files in dist

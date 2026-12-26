@@ -1,7 +1,7 @@
 <section class="page-header">
     <div class="container">
         <h1 data-i18n="docs.title">ドキュメント</h1>
-        <p data-i18n="docs.subtitle">Lunanthus 1.10.0 のディレクトリ構成やルーティング、i18n・SEO・プリレンダリング・CLI ツールの使い方を解説します。</p>
+        <p data-i18n="docs.subtitle">Lunanthus 1.11.0 のディレクトリ構成やルーティング、i18n・SEO・プリレンダリング・CLI ツールの使い方を解説します。</p>
     </div>
 </section>
 
@@ -11,10 +11,12 @@
         <ul>
             <li><button type="button" class="toc-link" data-target="structure" data-i18n="docs.tocStructure">ディレクトリ構成</button></li>
             <li><button type="button" class="toc-link" data-target="routes" data-i18n="docs.tocRoutes">ルーティング定義</button></li>
-            <li><button type="button" class="toc-link" data-target="navigate" data-i18n="docs.tocNavigate">プログラムからの遷移</button></li>
+            <li><button type="button" class="toc-link" data-target="spa-api" data-i18n="docs.tocNavigate">SPA ヘルパー API</button></li>
+            <li><button type="button" class="toc-link" data-target="ux" data-i18n="docs.tocUx">HTML インクルード・遷移機能</button></li>
             <li><button type="button" class="toc-link" data-target="cms" data-i18n="docs.tocCms">ヘッドレス CMS 連携</button></li>
             <li><button type="button" class="toc-link" data-target="i18n" data-i18n="docs.tocI18n">多言語対応 (i18n)</button></li>
-            <li><button type="button" class="toc-link" data-target="seo" data-i18n="docs.tocSeo">SEO・プリレンダリング・サイトマップ</button></li>
+            <li><button type="button" class="toc-link" data-target="seo" data-i18n="docs.tocSeo">SEO・プリレンダリング・フィード</button></li>
+            <li><button type="button" class="toc-link" data-target="cli" data-i18n="docs.tocCli">開発・運用 CLI ツール</button></li>
             <li><button type="button" class="toc-link" data-target="pwa" data-i18n="docs.tocPwa">PWA 設定</button></li>
             <li><button type="button" class="toc-link" data-target="server" data-i18n="docs.tocServer">サーバー設定 (.htaccess)</button></li>
         </ul>
@@ -23,7 +25,7 @@
     <div class="docs-content">
         <section id="structure" class="doc-section">
             <h2 data-i18n="docs.tocStructure">ディレクトリ構成</h2>
-            <p>Lunanthus はコア機能（<code class="inline-code">lunanthus/</code>）とページコンテンツ（<code class="inline-code">pages/</code>）を明確に分離した構成になっています。</p>
+            <p>Lunanthus は jQuery 不要の Vanilla JS で動作し、コア機能（<code class="inline-code">lunanthus/</code>）とページコンテンツ（<code class="inline-code">pages/</code>）を明確に分離した構成になっています。</p>
             <div class="code-wrapper">
                 <button type="button" class="copy-btn" data-i18n="docs.copy">コピー</button>
                 <pre><code>.
@@ -31,12 +33,15 @@
 ├── .htaccess
 ├── robots.txt
 ├── sitemap.xml
+├── rss.xml
+├── llms.txt
 ├── lunanthus/
 │   ├── router.js
 │   ├── routes.js
 │   ├── spa/
 │   │   ├── spa.js
 │   │   ├── i18n.js
+│   │   ├── router-core.mjs
 │   │   ├── route-utils.mjs
 │   │   ├── dev-server.mjs
 │   │   ├── doctor.mjs
@@ -45,6 +50,7 @@
 │   │   ├── prerender.mjs
 │   │   ├── generate-sitemap.mjs
 │   │   ├── generate-llms.mjs
+│   │   ├── generate-rss.mjs
 │   │   └── indexnow.mjs
 │   ├── pwa/
 │   │   ├── manifest.json
@@ -76,6 +82,10 @@
     file: "/pages/html/docs/docs.html",
     script: "/pages/js/docs/index.js",
     style: null
+  },
+  {
+    path: "/old-docs",
+    redirect: "/docs"
   }
 ];</code></pre>
             </div>
@@ -102,6 +112,14 @@
                             <td>構造化データ（Schema.org JSON-LD）オブジェクト</td>
                         </tr>
                         <tr>
+                            <td><code class="inline-code">redirect</code></td>
+                            <td>別パスへの SPA リダイレクト先（最大 5 ホップ）</td>
+                        </tr>
+                        <tr>
+                            <td><code class="inline-code">paths</code></td>
+                            <td>動的ルート（<code class="inline-code">:param</code>）をプリレンダ・サイトマップ展開する際の具体値配列</td>
+                        </tr>
+                        <tr>
                             <td><code class="inline-code">noindex</code> / <code class="inline-code">sitemap</code></td>
                             <td><code class="inline-code">noindex: true</code> や <code class="inline-code">sitemap: false</code> で検索エンジン除外</td>
                         </tr>
@@ -114,15 +132,44 @@
             </div>
         </section>
 
-        <section id="navigate" class="doc-section">
-            <h2 data-i18n="docs.tocNavigate">プログラムからの画面遷移</h2>
-            <p>JavaScript から任意のタイミングでページ遷移したい場合は、<code class="inline-code">lunanthus/spa/spa.js</code> の <code class="inline-code">navigateTo()</code> をインポートして呼び出します。</p>
+        <section id="spa-api" class="doc-section">
+            <h2 data-i18n="docs.tocNavigate">SPA ヘルパー API（spa.js）</h2>
+            <p><code class="inline-code">lunanthus/spa/spa.js</code> から画面遷移・動的パラメータ・クエリ操作・イベント購読のヘルパーを利用できます。</p>
             <div class="code-wrapper">
                 <button type="button" class="copy-btn" data-i18n="docs.copy">コピー</button>
-                <pre><code>import { navigateTo } from "/lunanthus/spa/spa.js";
+                <pre><code>import {
+  navigateTo,
+  getParams,
+  getQueryParams,
+  setQueryParams,
+  onNavigated,
+  onLocaleChanged
+} from "/lunanthus/spa/spa.js";
 
-navigateTo("/about");</code></pre>
+navigateTo("/about");
+const { id } = getParams();
+const query = getQueryParams();
+setQueryParams({ page: 2 }, { navigate: true });
+
+const unsubscribe = onNavigated((detail) => {
+  console.log("Navigated to:", detail.path, detail.params);
+});</code></pre>
             </div>
+        </section>
+
+        <section id="ux" class="doc-section">
+            <h2 data-i18n="docs.tocUx">HTML インクルード・遷移機能</h2>
+            <p><code class="inline-code">router.js</code> は標準で以下のモダンな画面遷移・アクセシビリティ機能を備えています。</p>
+            <div class="code-wrapper">
+                <button type="button" class="copy-btn" data-i18n="docs.copy">コピー</button>
+                <pre><code>&lt;!-- 共通パーツの HTML インクルード --&gt;
+&lt;div data-lunanthus-include="/pages/html/parts/banner.html"&gt;&lt;/div&gt;</code></pre>
+            </div>
+            <ul>
+                <li><strong>View Transitions API</strong>: 対応ブラウザでスムーズな画面遷移を実行（<code class="inline-code">data-view-transition="false"</code> で無効化可）</li>
+                <li><strong>自動プリフェッチ</strong>: リンクのホバー・フォーカス時に遷移先 HTML を先読み（<code class="inline-code">data-prefetch="false"</code> で無効化可）</li>
+                <li><strong>アクセシビリティ &amp; セキュリティ</strong>: 現在ページのリンクへの <code class="inline-code">aria-current="page"</code> 付与、フォーカス管理、<code class="inline-code">popstate</code> スクロール復元、外部リンクへの <code class="inline-code">rel="noopener noreferrer"</code> 自動補完</li>
+            </ul>
         </section>
 
         <section id="cms" class="doc-section">
@@ -142,7 +189,7 @@ navigateTo("/about");</code></pre>
 // pages/js/posts/detail.js
 import { getParams } from "/lunanthus/spa/spa.js";
 
-const { slug } = getParams("/posts/:slug");
+const { slug } = getParams();
 const res = await fetch(`https://cms.example.com/api/posts/${slug}`);
 const post = await res.json();</code></pre>
             </div>
@@ -165,20 +212,33 @@ setLocale("en");</code></pre>
         </section>
 
         <section id="seo" class="doc-section">
-            <h2 data-i18n="docs.tocSeo">SEO・プリレンダリング・サイトマップ</h2>
-            <p>Node.js を使って静的 HTML の事前生成（プリレンダリング・<code class="inline-code">404.html</code> 生成）、<code class="inline-code">sitemap.xml</code>・<code class="inline-code">llms.txt</code> の自動生成、およびサイト診断（<code class="inline-code">doctor.mjs</code>）を行えます。</p>
+            <h2 data-i18n="docs.tocSeo">SEO・プリレンダリング・フィード</h2>
+            <p>Node.js を使って静的 HTML の事前生成（カスタム 404 ルート <code class="inline-code">*</code> がある場合の <code class="inline-code">404.html</code> 生成含む）、<code class="inline-code">sitemap.xml</code>・<code class="inline-code">rss.xml</code>・<code class="inline-code">llms.txt</code> の自動生成、および IndexNow 通知を行えます。</p>
             <div class="code-wrapper">
                 <button type="button" class="copy-btn" data-i18n="docs.copy">コピー</button>
-                <pre><code>node lunanthus/spa/doctor.mjs
-node lunanthus/spa/generate-sitemap.mjs https://lunanthus.blossomsarchive.com
+                <pre><code>node lunanthus/spa/generate-sitemap.mjs https://lunanthus.blossomsarchive.com
 node lunanthus/spa/generate-llms.mjs https://lunanthus.blossomsarchive.com
-node lunanthus/spa/prerender.mjs https://lunanthus.blossomsarchive.com dist</code></pre>
+node lunanthus/spa/generate-rss.mjs https://lunanthus.blossomsarchive.com
+node lunanthus/spa/prerender.mjs https://lunanthus.blossomsarchive.com dist
+node lunanthus/spa/indexnow.mjs https://lunanthus.blossomsarchive.com &lt;INDEXNOW_KEY&gt;</code></pre>
+            </div>
+        </section>
+
+        <section id="cli" class="doc-section">
+            <h2 data-i18n="docs.tocCli">開発・運用 CLI ツール</h2>
+            <p>ローカル開発サーバーの起動、ページひな形生成、サイト設定の整合性診断、バージョン一括更新まで Node.js 標準モジュールのみで実行できます。</p>
+            <div class="code-wrapper">
+                <button type="button" class="copy-btn" data-i18n="docs.copy">コピー</button>
+                <pre><code>node lunanthus/spa/dev-server.mjs
+node lunanthus/spa/new-page.mjs /contact "Contact"
+node lunanthus/spa/doctor.mjs
+node lunanthus/spa/bump-version.mjs 1.11.0</code></pre>
             </div>
         </section>
 
         <section id="pwa" class="doc-section">
             <h2 data-i18n="docs.tocPwa">PWA 設定</h2>
-            <p>アプリ名やテーマカラー、アイコンは <code class="inline-code">lunanthus/pwa/manifest.json</code> で管理します。<code class="inline-code">sw.js</code> は <code class="inline-code">manifest.json</code> のバージョン変更を検知して古いキャッシュを自動クリーンアップします。</p>
+            <p>アプリ名やテーマカラー、アイコンは <code class="inline-code">lunanthus/pwa/manifest.json</code> で管理します。<code class="inline-code">sw.js</code> はオフライン用の App Shell プリキャッシュに対応し、<code class="inline-code">manifest.json</code> のバージョン変更を検知して古いキャッシュを自動クリーンアップ・更新通知イベントを発火します。</p>
         </section>
 
         <section id="server" class="doc-section">

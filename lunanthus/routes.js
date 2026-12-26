@@ -2,8 +2,8 @@ export default [
     {
         title: { ja: null, en: null },
         description: {
-            ja: "サーバーサイド処理・ビルド環境不要。Vanilla JS + jQueryで静的サイトからヘッドレスCMSのフロントエンドまでPWA + SPAを構築できる軽量フレームワーク「Lunanthus（ルナンサス）」公式サイト",
-            en: "No server-side processing or complex build setup required. Lunanthus is a lightweight framework for building PWA + SPA sites and headless CMS frontends with Vanilla JS + jQuery."
+            ja: "外部ライブラリ・サーバーサイド処理・ビルド環境不要。Vanilla JSで静的サイトからヘッドレスCMSのフロントエンドまでPWA + SPAを構築できる軽量フレームワーク「Lunanthus（ルナンサス）」公式サイト",
+            en: "Zero dependencies, no server-side processing, and no build setup. Lunanthus is a lightweight framework for building PWA + SPA sites and headless CMS frontends with Vanilla JS."
         },
         ogImage: "/lunanthus/pwa/lunanthus_install_wide.png",
         canonical: "/",
@@ -15,7 +15,7 @@ export default [
             name: "Lunanthus",
             applicationCategory: "DeveloperApplication",
             operatingSystem: "Web",
-            softwareVersion: "1.10.0",
+            softwareVersion: "1.11.0",
             license: "https://opensource.org/licenses/MIT",
             url: "https://lunanthus.blossomsarchive.com/",
             author: {
@@ -30,8 +30,8 @@ export default [
     {
         title: { ja: "Docs", en: "Docs" },
         description: {
-            ja: "Lunanthus 1.10.0 のディレクトリ構成、ルーティング、i18n、SEO・プリレンダリング、PWA設定のドキュメント",
-            en: "Documentation for Lunanthus 1.10.0 covering directory structure, routing, i18n, SEO, prerendering, and PWA."
+            ja: "Lunanthus 1.11.0 のディレクトリ構成、ルーティング、i18n、SEO・プリレンダリング、PWA設定のドキュメント",
+            en: "Documentation for Lunanthus 1.11.0 covering directory structure, routing, i18n, SEO, prerendering, and PWA."
         },
         ogImage: "/lunanthus/pwa/lunanthus_install_wide.png",
         canonical: "/docs",

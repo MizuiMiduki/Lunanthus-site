@@ -2,13 +2,13 @@
     <div class="container hero-grid">
         <div>
             <div class="badge">
-                <span id="home-version">v1.10.0</span>
+                <span id="home-version">v1.11.0</span>
                 <span>&bull;</span>
                 <span>MIT License</span>
             </div>
-            <h1 class="hero-title" data-i18n="home.heroTitle">Vanilla JS + jQuery でつくる、軽やかな PWA + SPA</h1>
+            <h1 class="hero-title" data-i18n="home.heroTitle">Vanilla JS でつくる、軽やかな PWA + SPA</h1>
             <p class="hero-subtitle" data-i18n="home.heroSubtitle">
-                Lunanthus（ルナンサス）は、サーバーサイド処理や複雑なビルド環境なしで、静的サイトからヘッドレス CMS のフロントエンドまで PWA + SPA で構築できる軽量フレームワークです。
+                Lunanthus（ルナンサス）は、外部ライブラリやサーバーサイド処理・複雑なビルド環境なしで、静的サイトからヘッドレス CMS のフロントエンドまで PWA + SPA で構築できる軽量フレームワークです。
             </p>
             <div class="hero-actions">
                 <a href="/docs" class="btn btn-primary" data-i18n="home.ctaDocs">ドキュメントを見る</a>
@@ -87,9 +87,9 @@
 
             <article class="card">
                 <div class="feature-icon">06</div>
-                <h3 data-i18n="home.f6Title">ビルドツール不要</h3>
+                <h3 data-i18n="home.f6Title">ゼロ依存 &amp; ビルド不要</h3>
                 <p data-i18n="home.f6Desc">
-                    バンドラーの複雑な設定なしで、Vanilla JS と jQuery をベースに HTML・CSS・JS をそのまま書いてすぐに公開できます。
+                    jQuery などの外部ライブラリもバンドラーも不要。素の HTML・CSS・Vanilla JS をそのまま書いてすぐに公開できます。
                 </p>
             </article>
         </div>
@@ -118,12 +118,12 @@
             </div>
             <pre><code>import { getParams } from "/lunanthus/spa/spa.js";
 
-const { slug } = getParams("/posts/:slug");
+const { slug } = getParams();
 const res = await fetch(`https://cms.example.com/wp-json/wp/v2/posts?slug=${slug}`);
 const [post] = await res.json();
 
-$("#post-title").text(post.title.rendered);
-$("#post-body").html(post.content.rendered);</code></pre>
+document.getElementById("post-title").textContent = post.title.rendered;
+document.getElementById("post-body").innerHTML = post.content.rendered;</code></pre>
         </div>
     </div>
 </section>
