@@ -1,7 +1,7 @@
 <section class="page-header">
     <div class="container">
         <h1 data-i18n="docs.title">ドキュメント</h1>
-        <p data-i18n="docs.subtitle">Lunanthus 1.6.0 のディレクトリ構成やルーティング、i18n・SEO・プリレンダリングの使い方を解説します。</p>
+        <p data-i18n="docs.subtitle">Lunanthus 1.10.0 のディレクトリ構成やルーティング、i18n・SEO・プリレンダリング・CLI ツールの使い方を解説します。</p>
     </div>
 </section>
 
@@ -36,8 +36,15 @@
 │   ├── spa/
 │   │   ├── spa.js
 │   │   ├── i18n.js
+│   │   ├── route-utils.mjs
+│   │   ├── dev-server.mjs
+│   │   ├── doctor.mjs
+│   │   ├── new-page.mjs
+│   │   ├── bump-version.mjs
 │   │   ├── prerender.mjs
-│   │   └── generate-sitemap.mjs
+│   │   ├── generate-sitemap.mjs
+│   │   ├── generate-llms.mjs
+│   │   └── indexnow.mjs
 │   ├── pwa/
 │   │   ├── manifest.json
 │   │   ├── sw.js
@@ -53,7 +60,7 @@
 
         <section id="routes" class="doc-section">
             <h2 data-i18n="docs.tocRoutes">ルーティング定義（routes.js）</h2>
-            <p><code class="inline-code">lunanthus/routes.js</code> にルートオブジェクトの配列を定義します。1.6.0 からは多言語タイトル・説明・OGP・JSON-LD・カスタム 404（<code class="inline-code">path: "*"</code>）にも対応しています。</p>
+            <p><code class="inline-code">lunanthus/routes.js</code> にルートオブジェクトの配列を定義します。多言語タイトル・説明・OGP・JSON-LD・動的パラメータ（<code class="inline-code">:param</code>）・リダイレクト（<code class="inline-code">redirect</code>）・カスタム 404（<code class="inline-code">path: "*"</code>）に対応しています。</p>
             <div class="code-wrapper">
                 <button type="button" class="copy-btn" data-i18n="docs.copy">コピー</button>
                 <pre><code>export default [
@@ -135,10 +142,12 @@ setLocale("en");</code></pre>
 
         <section id="seo" class="doc-section">
             <h2 data-i18n="docs.tocSeo">SEO・プリレンダリング・サイトマップ</h2>
-            <p>Node.js を使って静的 HTML の事前生成（プリレンダリング）と <code class="inline-code">sitemap.xml</code> の自動生成を行えます。</p>
+            <p>Node.js を使って静的 HTML の事前生成（プリレンダリング・<code class="inline-code">404.html</code> 生成）、<code class="inline-code">sitemap.xml</code>・<code class="inline-code">llms.txt</code> の自動生成、およびサイト診断（<code class="inline-code">doctor.mjs</code>）を行えます。</p>
             <div class="code-wrapper">
                 <button type="button" class="copy-btn" data-i18n="docs.copy">コピー</button>
-                <pre><code>node lunanthus/spa/generate-sitemap.mjs https://lunanthus.blossomsarchive.com
+                <pre><code>node lunanthus/spa/doctor.mjs
+node lunanthus/spa/generate-sitemap.mjs https://lunanthus.blossomsarchive.com
+node lunanthus/spa/generate-llms.mjs https://lunanthus.blossomsarchive.com
 node lunanthus/spa/prerender.mjs https://lunanthus.blossomsarchive.com dist</code></pre>
             </div>
         </section>

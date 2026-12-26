@@ -30,7 +30,7 @@ const MESSAGES = {
         },
         docs: {
             title: "ドキュメント",
-            subtitle: "Lunanthus 1.6.0 のディレクトリ構成やルーティング、i18n・SEO・プリレンダリングの使い方を解説します。",
+            subtitle: "Lunanthus 1.10.0 のディレクトリ構成やルーティング、i18n・SEO・プリレンダリング・CLI ツールの使い方を解説します。",
             tocTitle: "目次",
             tocStructure: "ディレクトリ構成",
             tocRoutes: "ルーティング定義",
@@ -92,7 +92,7 @@ const MESSAGES = {
         },
         docs: {
             title: "Documentation",
-            subtitle: "Learn how to use Lunanthus 1.6.0: project structure, routing, i18n, SEO, prerendering, and sitemap generation.",
+            subtitle: "Learn how to use Lunanthus 1.10.0: project structure, routing, i18n, SEO, prerendering, and CLI tools.",
             tocTitle: "Contents",
             tocStructure: "Directory Structure",
             tocRoutes: "Routing (routes.js)",

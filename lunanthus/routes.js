@@ -15,7 +15,7 @@ export default [
             name: "Lunanthus",
             applicationCategory: "DeveloperApplication",
             operatingSystem: "Web",
-            softwareVersion: "1.6.0",
+            softwareVersion: "1.10.0",
             license: "https://opensource.org/licenses/MIT",
             url: "https://lunanthus.blossomsarchive.com/",
             author: {
@@ -30,8 +30,8 @@ export default [
     {
         title: { ja: "Docs", en: "Docs" },
         description: {
-            ja: "Lunanthus 1.6.0 のディレクトリ構成、ルーティング、i18n、SEO・プリレンダリング、PWA設定のドキュメント",
-            en: "Documentation for Lunanthus 1.6.0 covering directory structure, routing, i18n, SEO, prerendering, and PWA."
+            ja: "Lunanthus 1.10.0 のディレクトリ構成、ルーティング、i18n、SEO・プリレンダリング、PWA設定のドキュメント",
+            en: "Documentation for Lunanthus 1.10.0 covering directory structure, routing, i18n, SEO, prerendering, and PWA."
         },
         ogImage: "/lunanthus/pwa/lunanthus_install_wide.png",
         canonical: "/docs",

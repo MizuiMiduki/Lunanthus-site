@@ -13,6 +13,9 @@
     "generate:llms": "node lunanthus/spa/generate-llms.mjs https://lunanthus.blossomsarchive.com",
     "prerender": "node lunanthus/spa/prerender.mjs https://lunanthus.blossomsarchive.com dist",
     "build": "npm run generate:sitemap && npm run generate:llms && npm run prerender",
-    "dev": "vite"
+    "dev": "node lunanthus/spa/dev-server.mjs",
+    "doctor": "node lunanthus/spa/doctor.mjs",
+    "new:page": "node lunanthus/spa/new-page.mjs",
+    "version:bump": "node lunanthus/spa/bump-version.mjs"
   }
 }
